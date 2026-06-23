@@ -1,0 +1,1321 @@
+<html>
+
+<head>
+    <style>
+        .icon {
+            width: 1.71429rem;
+            height: 1.71429rem;
+            border-radius: 1.71429rem;
+        }
+
+        .title {
+            font-size: 1.14286rem;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 1.71429rem;
+        }
+
+        .content-text {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            align-self: stretch;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .news-card {
+            max-width: 3400px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 1.5rem 2rem;
+            border-bottom: 2px solid #cbd5e1;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 0;
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border-radius: 25px;
+            border: 2px solid #e5e7eb;
+            display: inline-block;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1px 320px;
+            gap: 0;
+            min-height: 400px;
+        }
+
+        .left-section {
+            padding: 2rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-rows: auto auto auto auto;
+            height: 100%;
+            gap: 1.5rem;
+        }
+
+        .location-info {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 1px solid #bae6fd;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .location-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .location-icon {
+            width: 20px;
+            height: 20px;
+            background: #0284c7;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+
+        .location-text {
+            color: #0c4a6e;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .image-container {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            border-radius: 16px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-container::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .image-placeholder {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .image-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .w5h1-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .w5h1-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .w5h1-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .w5h1-label {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .w5h1-content {
+            color: #4b5563;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .bottom-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .category-section {
+            flex: 1;
+        }
+
+        .category-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .category-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .category-tag {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1d4ed8;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1px solid #93c5fd;
+        }
+
+        .view-post-btn {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .view-post-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+            background: linear-gradient(135deg, #047857 0%, #059669 100%);
+        }
+
+        .divider {
+            background: linear-gradient(to bottom, transparent 0%, #cbd5e1 20%, #cbd5e1 80%, transparent 100%);
+            width: 1px;
+        }
+
+        .right-section {
+            padding: 2rem;
+            background: linear-gradient(135deg, #fefefe 0%, #f8fafc 100%);
+        }
+
+        .warning-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .warning-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .warning-meter {
+            background: #e5e7eb;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-fill {
+            background: linear-gradient(90deg, #10b981 0%, #f59e0b 50%, #ef4444 100%);
+            height: 100%;
+            width: var(--warning-percentage, 65%);
+            border-radius: 6px;
+            position: relative;
+            transition: width 0.5s ease;
+        }
+
+        .warning-fill::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: -3px;
+            width: 0;
+            height: 0;
+            border-left: 6px solid var(--arrow-color);
+            border-top: 9px solid transparent;
+            border-bottom: 9px solid transparent;
+        }
+
+        /* Auto-calculate arrow color based on percentage using CSS calc() */
+        .warning-fill[style*="--warning-percentage: 0"]::after,
+        .warning-fill[style*="--warning-percentage: 1"]::after,
+        .warning-fill[style*="--warning-percentage: 2"]::after {
+            --arrow-color: #10b981;
+        }
+
+        .warning-fill[style*="--warning-percentage: 3"]::after {
+            --arrow-color: #10b981;
+        }
+
+        .warning-fill[style*="--warning-percentage: 4"]::after {
+            --arrow-color: #f59e0b;
+        }
+
+        .warning-fill[style*="--warning-percentage: 5"]::after {
+            --arrow-color: #f59e0b;
+        }
+
+        .warning-fill[style*="--warning-percentage: 6"]::after {
+            --arrow-color: #f59e0b;
+        }
+
+        .warning-fill[style*="--warning-percentage: 7"]::after {
+            --arrow-color: #ef4444;
+        }
+
+        .warning-fill[style*="--warning-percentage: 8"]::after {
+            --arrow-color: #ef4444;
+        }
+
+        .warning-fill[style*="--warning-percentage: 9"]::after {
+            --arrow-color: #ef4444;
+        }
+
+        /* Default arrow colors for common ranges */
+        .warning-fill {
+            --arrow-color: #10b981;
+            /* Default green for low values */
+        }
+
+        /* CSS-only approach using attribute selectors for percentage ranges */
+        .warning-fill[style*="--warning-percentage: 3"]::after,
+        .warning-fill[style*="--warning-percentage: 4"]::after,
+        .warning-fill[style*="--warning-percentage: 5"]::after,
+        .warning-fill[style*="--warning-percentage: 6"]::after,
+        .warning-fill[style*="--warning-percentage: 7"]::after {
+            --arrow-color: #f59e0b;
+        }
+
+        .warning-fill[style*="--warning-percentage: 7"]::after,
+        .warning-fill[style*="--warning-percentage: 8"]::after,
+        .warning-fill[style*="--warning-percentage: 9"]::after {
+            --arrow-color: #ef4444;
+        }
+
+
+        .warning-score {
+            text-align: center;
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+
+        .prediction-section {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 2px solid #fbbf24;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.1);
+        }
+
+        .prediction-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .prediction-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            margin-right: 12px;
+        }
+
+        .prediction-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #92400e;
+            margin: 0;
+        }
+
+        .prediction-content {
+            color: #4b5563;
+            line-height: 1.6;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto;
+            }
+
+            .divider {
+                display: none;
+            }
+
+            .right-section {
+                border-top: 1px solid #e2e8f0;
+            }
+        }
+
+
+        .priority {
+            display: flex;
+            padding: 0.13333rem 0.8rem;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 0.53333rem;
+            border-radius: 0.8rem;
+            background: var(--Systems-Neutral-100, #F7F7FA);
+        }
+
+        .view-post-btn {
+            background-color: var(--primary);
+
+            color: var(--white);
+
+        }
+
+        .cardERV {
+            padding: 0.53333rem 0.8rem;
+            align-items: center;
+            width: 50rem;
+
+            border-radius: 0.26667rem;
+            border: 1px solid var(--black-100);
+        }
+
+
+
+        .final-score-wrap {
+            display: flex;
+            padding: 0.26667rem 0.53333rem 0.26667rem 0.4rem;
+            justify-content: center;
+            align-items: center;
+            gap: 0.26667rem;
+
+            border-radius: 6.6rem;
+            /* background: var(--State-Success-Base, #28A023); */
+        }
+
+        .final-score-text {
+            color: var(--Background-Primary, #FFF);
+
+            /* Label/L12/SemiBold */
+            font-family: Inter;
+            font-size: 0.8rem;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 1.2rem;
+            /* 150% */
+        }
+
+        .score-wrap {
+            display: flex;
+            padding: 0.26667rem 0.53333rem 0.26667rem 0.4rem;
+            justify-content: center;
+            align-items: center;
+            gap: 0.26667rem;
+            border-radius: 6.6rem;
+            background: var(--State-Success-Light, #EAF6E9);
+        }
+
+        .score-text {
+            color: var(--State-Success-Base, #28A023);
+
+            /* Label/L12/SemiBold */
+            font-family: Inter;
+            font-size: 0.8rem;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 1.2rem;
+            /* 150% */
+        }
+
+        .title-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            align-self: stretch;
+        }
+
+        .about-wrap {
+            display: flex;
+            padding: 0.8rem;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.8rem;
+            align-self: stretch;
+            border-radius: 0.26667rem;
+            background: var(--black-100);
+        }
+
+        .about-text {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--black);
+            transition: max-height 0.3s ease-in-out;
+            max-height: 72px;
+        }
+
+        .about-text.expanded {
+            -webkit-line-clamp: unset;
+            max-height: none;
+        }
+
+        .read-more {
+            cursor: pointer;
+            color: #1C7CF7;
+            font-family: Inter;
+            font-size: 0.93333rem;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 130%;
+            /* 1.21333rem */
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .news-card {
+                margin: 1rem;
+                border-radius: 16px;
+            }
+
+            .card-header {
+                padding: 1.25rem;
+            }
+
+            .card-title {
+                font-size: 1.25rem;
+                padding: 0.5rem 1.25rem;
+            }
+
+            .left-section,
+            .right-section {
+                padding: 1.5rem;
+            }
+
+            .content-grid {
+                gap: 1.25rem;
+            }
+
+            .image-container {
+                height: 150px;
+            }
+
+            .bottom-section {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+
+            .category-tags {
+                justify-content: center;
+            }
+        }
+
+        /* CSS untuk View Source Link - FULL WIDTH dengan !important */
+        .issue-link-box {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 8px !important;
+            padding: 10px 16px !important;
+            background-color: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 8px !important;
+            text-decoration: none !important;
+            color: #3b82f6 !important;
+            font-size: 12px !important;
+            font-weight: 500 !important;
+            transition: all 0.2s ease !important;
+            margin-top: 8px !important;
+            width: 100% !important;
+            /* FORCE FULL WIDTH */
+            white-space: nowrap !important;
+            box-sizing: border-box !important;
+        }
+
+        .issue-link-box:hover {
+            background-color: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+            color: #1e40af !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+            text-decoration: none !important;
+        }
+
+        .issue-link-box:active {
+            transform: translateY(0) !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+        }
+
+        /* Icon external link */
+        .issue-link-box::before {
+            content: "" !important;
+            width: 14px !important;
+            height: 14px !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3Cpolyline points='15,3 21,3 21,9'/%3E%3Cline x1='10' y1='14' x2='21' y2='3'/%3E%3C/svg%3E") !important;
+            background-repeat: no-repeat !important;
+            background-position: center !important;
+            background-size: contain !important;
+            flex-shrink: 0 !important;
+        }
+
+        .issue-link-box:hover::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231e40af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3Cpolyline points='15,3 21,3 21,9'/%3E%3Cline x1='10' y1='14' x2='21' y2='3'/%3E%3C/svg%3E") !important;
+        }
+
+        /* Container juga perlu dipastikan full width */
+        .flex.flex-col.gap-2 {
+            width: 100% !important;
+            margin-top: 12px !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .issue-link-box {
+                font-size: 11px !important;
+                padding: 8px 12px !important;
+                gap: 6px !important;
+            }
+        }
+
+        /* Alternatif CSS jika yang di atas masih tidak berhasil */
+        a[href].issue-link-box {
+            display: block !important;
+            width: 100% !important;
+            text-align: left !important;
+        }
+
+        /* CSS reset untuk memastikan tidak ada yang override */
+        .issue-link-box,
+        .issue-link-box:link,
+        .issue-link-box:visited {
+            display: flex !important;
+            width: 100% !important;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 0rem;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 0.8rem;
+        }
+
+        .action-card {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            background: #f5fafd;
+            border: 1px solid #c5e3eb;
+            border-radius: 0.6rem;
+            padding: 0.6rem;
+            font-weight: 600;
+            color: #126c75;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .action-card:hover {
+            background: #e9f5f8;
+            transform: translateY(-2px);
+        }
+
+        .action-card .icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        .card-footer {
+            border-top: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+        }
+
+        .btn-generate {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-generate:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-generate:disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .btn-generate.online,
+        .btn-generate.printed,
+        .btn-generate.tv {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <section>
+        <!-- ✅ SCROLL CONTAINER UNTUK CARDS -->
+        <div class="eui scroll" style="height:38rem">
+            <div class="scroll-body">
+                <div class="col mx-8 my-6 flex flex-col gap-5">
+                    {{#each data as |item index|}}
+                    <div class="card p-8">
+                        <div class="flex flex-col gap-3.5 justify-between">
+                            <div class="flex flex-col gap-3.5">
+                                <div class="flex flex-col gap-2">
+                                    <!-- Judul tanpa link icon -->
+                                    <div class="flex items-center gap-4">
+                                        <div class="title">{{item.main_issue}}</div>
+                                    </div>
+
+                                    <!-- Summary -->
+                                    <div class="content-text fs-14 text-muted">
+                                        {{item.summary}}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-3 items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
+                                        fill="none">
+                                        <path
+                                            d="M13 2H11.5V1.5C11.5 1.36739 11.4473 1.24021 11.3536 1.14645C11.2598 1.05268 11.1326 1 11 1C10.8674 1 10.7402 1.05268 10.6464 1.14645C10.5527 1.24021 10.5 1.36739 10.5 1.5V2H5.5V1.5C5.5 1.36739 5.44732 1.24021 5.35355 1.14645C5.25979 1.05268 5.13261 1 5 1C4.86739 1 4.74021 1.05268 4.64645 1.14645C4.55268 1.24021 4.5 1.36739 4.5 1.5V2H3C2.73478 2 2.48043 2.10536 2.29289 2.29289C2.10536 2.48043 2 2.73478 2 3V13C2 13.2652 2.10536 13.5196 2.29289 13.7071C2.48043 13.8946 2.73478 14 3 14H13C13.2652 14 13.5196 13.8946 13.7071 13.7071C13.8946 13.5196 14 13.2652 14 13V3C14 2.73478 13.8946 2.48043 13.7071 2.29289C13.5196 2.10536 13.2652 2 13 2ZM4.5 3V3.5C4.5 3.63261 4.55268 3.75979 4.64645 3.85355C4.74021 3.94732 4.86739 4 5 4C5.13261 4 5.25979 3.94732 5.35355 3.85355C5.44732 3.75979 5.5 3.63261 5.5 3.5V3H10.5V3.5C10.5 3.63261 10.5527 3.75979 10.6464 3.85355C10.7402 3.94732 10.8674 4 11 4C11.1326 4 11.2598 3.94732 11.3536 3.85355C11.4473 3.75979 11.5 3.63261 11.5 3.5V3H13V5H3V3H4.5ZM13 13H3V6H13V13Z"
+                                            fill="#5C5D61" />
+                                    </svg>
+                                    <p class="fs-14 text-muted fw-400">{{timeFormatAgoFull item.created_at}}</p>
+                                </div>
+
+
+                                <div class="flex gap-2 items-center">
+                                    {{#if (eq item.platform "online")}}
+                                    <div class="px-4 py-1 rounded-full font-semibold"
+                                        style="background:#8A0000;color:#FFFFFF;">
+                                        News
+                                    </div>
+                                    {{else if (eq item.platform "printed")}}
+                                    <div class="px-4 py-1 rounded-full font-semibold"
+                                        style="background:#8A0000;color:#FFFFFF;">
+                                        News
+                                    </div>
+                                    {{else if (eq item.platform "tv")}}
+                                    <div class="px-4 py-1 rounded-full font-semibold"
+                                        style="background:#8A0000;color:#FFFFFF;">
+                                        News
+                                    </div>
+                                    {{else}}
+                                    <div class="px-4 py-1 rounded-full font-semibold"
+                                        style="background:#00008A;color:#FFFFFF;">
+                                        Sosmed
+                                    </div>
+                                    {{/if}}
+
+                                    {{#if (eq item.sentiment "neutral")}}
+                                    <div class="bg-gray-100 px-4 py-1 rounded-full font-medium">
+                                        {{_ 'startCase' item.sentiment}}
+                                    </div>
+                                    {{else if (eq item.sentiment "positive")}}
+                                    <div class="px-4 py-1 rounded-full font-semibold"
+                                        style="background:#EAF7F1;color:#2AB277;">
+                                        {{_ 'startCase' item.sentiment}}
+                                    </div>
+                                    {{else}}
+                                    <div class="px-4 py-1 rounded-full font-semibold"
+                                        style="background:#FDEEEE;color:#EB5353;">
+                                        {{_ 'startCase' item.sentiment}}
+                                    </div>
+                                    {{/if}}
+
+                                    {{!-- ALERT LEVEL --}}
+                                    {{#if (eq item.alert_level null)}}
+                                    <div class="px-4 py-1 rounded-full font-semibold"
+                                        style="background:#EEEEEF; color:#59595A;">0</div>
+                                    {{else if (_ 'lt' item.alert_level 30)}}
+                                    <div class="px-4 py-1 rounded-full font-semibold"
+                                        style="background:#22C55E; color:white;">
+                                        {{item.alert_level}} - Aman
+                                    </div>
+                                    {{else if (_ 'lt' item.alert_level 50)}}
+                                    <div class="px-4 py-1 rounded-full font-semibold"
+                                        style="background:#EAB308; color:white;">
+                                        {{item.alert_level}} - Waspada
+                                    </div>
+                                    {{else if (_ 'lt' item.alert_level 70)}}
+                                    <div class="px-4 py-1 rounded-full font-semibold"
+                                        style="background:#EAB308; color:white;">
+                                        {{item.alert_level}} - Siaga Tinggi
+                                    </div>
+                                    {{else}}
+                                    <div class="px-4 py-1 rounded-full font-semibold"
+                                        style="background:#DC2626; color:white;">
+                                        {{item.alert_level}} - Kritis
+                                    </div>
+                                    {{/if}}
+                                </div>
+                            </div>
+
+                            <!-- ✅ CARD FOOTER ACTIONS -->
+                            <div class="card-footer">
+                                <div class="action-card" modal-show-id="modal-{{index}}">
+                                    <!-- Icon mata -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                    <span>View Details</span>
+                                </div>
+
+                                <a class="action-card" href="{{item.link}}" target="_blank" rel="noopener noreferrer">
+                                    <!-- Icon link -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2">
+                                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                                    </svg>
+                                    <span>View Source</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {{/each}}
+                </div>
+            </div>
+        </div>
+
+        <!-- INFO FOOTER -->
+        <div>
+            {{#if (_ 'gte' data.length 100)}}
+            <div class="px-8 py-3 font-semibold" style="color:#003E69">
+                Berita yang ditampilkan merupakan sample 100 berita terbaru
+            </div>
+            {{else}}
+            <div class="px-8 py-3 font-semibold" style="color:#003E69">
+                Berita yang ditampilkan merupakan {{data.length}} berita terbaru
+            </div>
+            {{/if}}
+        </div>
+    </section>
+
+
+    <!-- ✅ MODAL CONTAINERS - DI LUAR LOOP, LEVEL ROOT -->
+    {{#each data as |item index|}}
+    <div class="z-20 fixed overflow-y-auto top-0 w-full left-0 hidden" modal-id="modal-{{index}}">
+        <div class="flex items-center justify-center min-height-100vh pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 transition-opacity overflow-y-auto">
+                <div class="fixed inset-0 bg-gray-900 opacity-75 h-full"></div>
+                <span class="hidden sm:inline-block sm:align-middle sm:h-screen">​</span>
+
+                <div class="inline-block align-center bg-white overflow-hidden rounded-xl text-left shadow-xl transform transition-all sm:my-24 sm:align-middle sm:max-w-5xl sm:w-full"
+                    role="dialog" aria-modal="true">
+
+                    <!-- CLOSE BUTTON -->
+                    <div class="flex justify-end px-8 py-5">
+                        <button modal-close-id="modal-{{index}}" class="m-0 font-bold text-xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21"
+                                fill="currentColor">
+                                <path d="M13.3337 7.16797L6.66699 13.8346" stroke="#0A2540" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path d="M6.66699 7.16797L13.3337 13.8346" stroke="#0A2540" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- ✅ MODAL CONTENT - TANPA LOOP TAMBAHAN -->
+                    <div class="px-6 py-4 bg-white h-100 border-1 rounded-lg">
+
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="title">{{item.main_issue}}</div>
+                            <a href="{{item.link}}" target="_blank" rel="noopener noreferrer"
+                                class="external-link-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15,3 21,3 21,9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <div class="flex items-center gap-12 w-100">
+                            <div class="flex gap-5 ">
+
+                                <img
+                                    src="https://cdn.ebdeskfusion.ai/media/fusion/assets/1732260396456/IconLocation.svg" />
+                                <div class="flex flex-col">
+                                    <div class="fs-13 text-muted fw-400">Lokasi</div>
+
+                                    <div class="fs-14 fw-500">{{item.where}}</div>
+                                </div>
+
+
+                            </div>
+
+                            <div class="flex gap-5 ">
+
+                                <img src="/cdn/media/fusion/assets/1741087375401/date-icon.svg" />
+                                <div class="flex flex-col">
+                                    <div class="fs-13 text-muted fw-400">Tanggal</div>
+
+                                    <div class="fs-14 fw-500">{{dateFormat item.created_at "MMMM DD, YYYY"}}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2 py-4">
+                            <div class="flex items-center gap-2">
+                                {{#each item.issue_program_relations}}
+                                <div class="priority fs-14 fw-500 text-muted">
+                                    {{this}}
+                                </div>
+                                {{/each}}
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
+                                    fill="none">
+                                    <path opacity="0.2" d="M2 6L8 3L14 6L8 9L2 6Z" fill="#1E222A" />
+                                    <path
+                                        d="M1.553 5.724C1.379 5.81 1.233 5.944 1.131 6.109C1.029 6.274 0.975 6.464 0.975 6.658C0.975 6.852 1.029 7.042 1.131 7.207C1.233 7.372 1.379 7.506 1.553 7.592L7.553 10.592C7.694 10.662 7.849 10.698 8.006 10.698C8.163 10.698 8.318 10.662 8.459 10.592L14.459 7.592C14.633 7.506 14.779 7.372 14.881 7.207C14.983 7.042 15.037 6.852 15.037 6.658C15.037 6.464 14.983 6.274 14.881 6.109C14.779 5.944 14.633 5.81 14.459 5.724L8.459 2.724C8.318 2.654 8.163 2.618 8.006 2.618C7.849 2.618 7.694 2.654 7.553 2.724L1.553 5.724ZM8 3.999L13 6.658L8 9.317L3 6.658L8 3.999Z"
+                                        fill="#1E222A" />
+                                    <path d="M2 9.5L8 12.5L14 9.5" stroke="#1E222A" stroke-width="1"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M2 12L8 15L14 12" stroke="#1E222A" stroke-width="1" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                                <div class="fs-14 fw-400">Platform:</div>
+                                <div class="fs-14 fw-400">{{_ 'startCase' item.platform}} </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
+                                    fill="none">
+                                    <path opacity="0.2"
+                                        d="M1 7.5C1 8.16304 1.26339 8.79893 1.73223 9.26777C2.20107 9.73661 2.83696 10 3.5 10H6V5H3.5C2.83696 5 2.20107 5.26339 1.73223 5.73223C1.26339 6.20107 1 6.83696 1 7.5Z"
+                                        fill="#1E222A" />
+                                    <path
+                                        d="M0.5 7.49997C0.500827 6.70458 0.817163 5.942 1.37959 5.37957C1.94202 4.81714 2.7046 4.5008 3.5 4.49997H5.9875C6.16938 4.48935 9.33875 4.26622 12.3569 1.73497C12.5026 1.61257 12.6803 1.5343 12.869 1.50936C13.0576 1.48442 13.2495 1.51384 13.4221 1.59417C13.5946 1.6745 13.7407 1.80241 13.843 1.96286C13.9454 2.12331 13.9999 2.30964 14 2.49997V12.5C14 12.6904 13.9456 12.8768 13.8433 13.0373C13.741 13.1979 13.5949 13.3259 13.4224 13.4063C13.2498 13.4867 13.0579 13.5162 12.8691 13.4912C12.6804 13.4663 12.5027 13.388 12.3569 13.2656C9.99625 11.2856 7.54437 10.7181 6.5 10.5593V12.5418C6.50021 12.7066 6.4597 12.8689 6.38206 13.0143C6.30442 13.1596 6.19207 13.2835 6.055 13.375L5.3675 13.8331C5.23462 13.9218 5.08241 13.9774 4.92364 13.9951C4.76487 14.0129 4.60415 13.9924 4.45494 13.9353C4.30573 13.8782 4.17237 13.7862 4.06603 13.6669C3.95969 13.5477 3.88347 13.4047 3.84375 13.25L3.10812 10.4775C2.38642 10.3814 1.72414 10.0266 1.24441 9.47895C0.764683 8.93128 0.500153 8.22804 0.5 7.49997ZM13 12.4956V2.49997C10.3244 4.74435 7.58563 5.31247 6.5 5.45247V9.54497C7.58438 9.68747 10.3225 10.2543 13 12.4956ZM4.8125 12.9956V13.0025L5.5 12.5443V10.5H4.15L4.8125 12.9956ZM3.5 9.49997H5.5V5.49997H3.5C2.96957 5.49997 2.46086 5.71069 2.08579 6.08576C1.71071 6.46083 1.5 6.96954 1.5 7.49997C1.5 8.0304 1.71071 8.53911 2.08579 8.91419C2.46086 9.28926 2.96957 9.49997 3.5 9.49997Z"
+                                        fill="#1E222A" />
+                                </svg>
+                                <div class="fs-14 fw-400">Topik Event:</div>
+                                <div class="fs-14 fw-400">{{item.topic_name}} </div>
+                            </div>
+                        </div>
+                        <div class="flex about-wrap mb-4">
+                            <div class="flex justify-between title-wrap">
+                                <div>
+                                    <p class="fs-16 fw-600">Summary</p>
+                                </div>
+                                <div class="final-score-wrap">
+                                    <div class="final-score-text flex gap-2 align-center justify-center">
+                                        <div
+                                            class="flex items-center gap-1 px-3 py-1 text-white text-sm font-semibold rounded-full">
+                                            {{#if (eq item.alert_level null)}}
+                                            <div class="px-4 py-1 rounded-full font-semibold"
+                                                style="background:#EEEEEF; color:#59595A;">
+                                                <i class="ph-fill ph-warning"></i>
+                                                0
+                                            </div>
+                                            {{else if (_ 'lt' item.alert_level 30)}}
+                                            <div class="px-4 py-1 rounded-full font-semibold"
+                                                style="background:#22C55E; color:var(--white);">
+                                                <i class="ph-fill ph-warning"></i>
+                                                {{item.alert_level}} - Aman
+                                            </div>
+                                            {{else if (_ 'lt' item.alert_level 50)}}
+                                            <div class="px-4 py-1 rounded-full font-semibold"
+                                                style="background:#EAB308; color:var(--white);">
+                                                <i class="ph-fill ph-warning"></i>
+                                                {{item.alert_level}} - Waspada
+                                            </div>
+                                            {{else if (_ 'lt' item.alert_level 70)}}
+                                            <div class="px-4 py-1 rounded-full font-semibold"
+                                                style="background:#EAB308; color:var(--white);">
+                                                <i class="ph-fill ph-warning"></i>
+                                                {{item.alert_level}} - Siaga Tinggi
+                                            </div>
+                                            {{else}}
+                                            <div class="px-4 py-1 rounded-full font-semibold"
+                                                style="background:#DC2626; color:var(--white);">
+                                                <i class="ph-fill ph-warning"></i>
+                                                {{item.alert_level}} - Kritis
+                                            </div>
+                                            {{/if}}
+                                        </div>
+
+
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="about-text" id="text">
+                                {{item.summary}}
+                            </div>
+                            <span class="read-more" onclick="toggleText(this)">Read More</span>
+                        </div>
+
+                        <!-- <button class="btn-generate {{item.platform}}" data-main="{{item.main_issue}}"
+                            data-topic="{{item.topic_name}}" data-created="{{item.created_at}}">
+                            Generate Counter Narrative
+                        </button> -->
+
+                        <div class="eui scroll" style="height:22rem;overflow-x:hidden">
+                            <div class="scroll-body">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="rounded-lg border">
+                                            <div class="py-3">
+
+                                                <div class="border-b px-4 py-3 flex gap-3 items-start">
+
+                                                    <div class="w-100">
+                                                        <p class="fs-14 fw-600">Penjelasan Alert Score</p>
+                                                        <div class="eui scroll" style="height:10rem;">
+                                                            <div class="scroll-body">
+                                                                <p class="fs-9 fw-400"
+                                                                    style="font-size:12px; font-weight:400;">
+                                                                    {{item.alert_level_explanation}}</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="border-b px-4 py-3 flex gap-3 items-start">
+
+                                                    <div>
+                                                        <p class="fs-14 fw-600">Skor Relevan</p>
+                                                        <div class="eui scroll" style="height:1rem;">
+                                                            <div class="scroll-body">
+                                                                <p class="fs-12 fw-400">{{item.relevance_score}}</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="border-b px-4 py-3 flex gap-3 items-start">
+
+                                                    <div>
+                                                        <p class="fs-14 fw-600">Penjelasan Skor Relevan</p>
+                                                        <div class="eui scroll" style="height:10rem;">
+                                                            <div class="scroll-body">
+                                                                {{#each item.relevance_score_reasonings}}
+                                                                <p class="fs-12 fw-400">{{this}}</p>
+                                                                {{/each}}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- <div class="border-b px-4 py-3 flex gap-3 items-start">
+
+                          <div>
+                            <p class="fs-14 fw-600">Dampak Terhadap Publik</p>
+                            <div class="eui scroll" style="height:4rem;">
+                              <div class="scroll-body">
+                                {{#each item.impact_on_public}}
+                                  <p class="fs-12 fw-400">{{this}} </p>
+                                {{/each}}
+                              </div>
+                            </div>
+
+                          </div>
+                        </div>
+
+                        <div class="border-b px-4 py-3 flex gap-3 items-start">
+
+                          <div>
+                            <p class="fs-14 fw-600">Dampak Terhadap Pemerintah</p>
+                            <div class="eui scroll" style="height:4rem;">
+                              <div class="scroll-body">
+                                {{#each item.impact_on_regional_government}}
+                                  <p class="fs-12 fw-400">{{this}} </p>
+                                {{/each}}
+                              </div>
+                            </div>
+
+                          </div>
+                        </div> -->
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="flex flex-col gap-4">
+                                            <div class="rounded-lg border">
+                                                <div class="px-4 py-2">
+                                                    <div class="flex flex-col gap-2">
+                                                        <div class="flex items-center gap-2">
+                                                            <i class="ph ph-question"></i>
+                                                            <div class="fs-12 fw-600">what</div>
+                                                        </div>
+                                                        <div>{{item.what}}</div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                            <div class="rounded-lg border">
+                                                <div class="px-4 py-2">
+                                                    <div class="flex flex-col gap-2">
+                                                        <div class="flex items-center gap-2">
+                                                            <i class="ph ph-question"></i>
+                                                            <div class="fs-12 fw-600">who</div>
+                                                        </div>
+                                                        {{#each item.who}}
+                                                        <div>{{this}}</div>
+                                                        {{/each}}
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                            <div class="rounded-lg border">
+                                                <div class="px-4 py-2">
+                                                    <div class="flex flex-col gap-2">
+                                                        <div class="flex items-center gap-2">
+                                                            <i class="ph ph-map-pin"></i>
+                                                            <div class="fs-12 fw-600">where</div>
+                                                        </div>
+                                                        {{#each item.where}}
+                                                        <div>{{this}}</div>
+                                                        {{/each}}
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                            <div class="rounded-lg border">
+                                                <div class="px-4 py-2">
+                                                    <div class="flex flex-col gap-2">
+                                                        <div class="flex items-center gap-2">
+                                                            <i class="ph ph-calendar"></i>
+                                                            <div class="fs-12 fw-600">when</div>
+                                                        </div>
+                                                        <div>{{item.when}}</div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                            <div class="rounded-lg border">
+                                                <div class="px-4 py-2">
+                                                    <div class="flex flex-col gap-2">
+                                                        <div class="flex items-center gap-2">
+                                                            <i class="ph ph-lightbulb"></i>
+                                                            <div class="fs-12 fw-600">why</div>
+                                                        </div>
+                                                        <div>{{item.why}}</div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                            <div class="rounded-lg border">
+                                                <div class="px-4 py-2">
+                                                    <div class="flex flex-col gap-2">
+                                                        <div class="flex items-center gap-2">
+                                                            <i class="ph ph-gear"></i>
+                                                            <div class="fs-12 fw-600">how</div>
+                                                        </div>
+                                                        <div>{{item.how}}</div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    {{/each}}
+    <script>
+        //   function toggleText() {
+        //     const text = document.getElementById("text");
+        //     const button = document.querySelector(".read-more");
+
+        //     if (text.classList.contains("expanded")) {
+        //       text.classList.remove("expanded");
+        //       button.textContent = "Read More";
+        //     } else {
+        //       text.classList.add("expanded");
+        //       button.textContent = "Read Less";
+        //     }
+        //   }
+
+        function toggleText(button) {
+            const text = button.previousElementSibling;
+
+            text.classList.toggle("expanded");
+
+            button.textContent = text.classList.contains("expanded") ?
+                "Read Less" :
+                "Read More";
+        }
+
+        console.log(data.data, "ini data")
+
+
+        document.addEventListener("click", function (e) {
+            const button = e.target.closest(".btn-generate");
+            if (!button) return;
+
+            const data = {
+                main_issue: button.dataset.main,
+                topic_name: button.dataset.topic,
+                created_at: Number(button.dataset.created)
+            };
+
+            redirectGenerate(data);
+        });
+
+        window.redirectGenerate = function (data) {
+            const topic = btoa(unescape(encodeURIComponent(data.main_issue)));
+            const client = encodeURIComponent("Satgas Kemendagri");
+            const scope = encodeURIComponent(data.topic_name);
+
+            const date = new Date(data.created_at);
+            const formattedDate = date.toISOString().split("T")[0];
+
+            const startDate = encodeURIComponent(formattedDate);
+            const endDate = encodeURIComponent(formattedDate);
+
+            const currentPath = window.location.pathname;
+            const pathParts = currentPath.split("/");
+
+            // ganti slug terakhir
+            pathParts[pathParts.length - 1] = "counter-narrative-analysis";
+            const newPath = pathParts.join("/");
+
+            const session = new URLSearchParams(window.location.search).get("session");
+
+            const fullUrl =
+                `${window.location.origin}${newPath}` +
+                `?session=${session}` +
+                `&generate=true` +
+                `&inputtopic=${topic}` +
+                `&inputclient=${client}` +
+                `&inputscope=${scope}` +
+                `&startDate=${startDate}` +
+                `&endDate=${endDate}`;
+
+            window.open(fullUrl, "_blank");
+        };
+    </script>
+</body>
+
+</html>

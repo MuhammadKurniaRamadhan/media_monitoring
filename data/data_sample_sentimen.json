@@ -1,0 +1,27 @@
+{
+"with ranked_issue as (\r\n    select \r\n        e.id,\r\n        e.created_at + INTERVAL '7 hours' AS created_at,\r\n        e.platform,\r\n        e.link, e.what, e.who, e.why, e.where, e.when, e.how,\r\n        e.sentiment_label as sentiment,\r\n        e.content,\r\n        INITCAP(e.main_issue) as main_issue,\r\n        e.scale,\r\n        e.summary,\r\n        l.province_name,\r\n        l.city_name,\r\n        e.alert_level,\r\n        e.alert_level_explanation,\r\n        t.topic_name,\r\n        rsv.relevance_score,\r\n        rsv.relevance_score_reasonings,\r\n--        e.impact_on_regional_government,\r\n--        e.impact_on_public,\r\n        row_number() over(\r\n            partition by e.main_issue \r\n            order by e.created_at desc\r\n        ) as rn\r\nfrom general_event.events e\r\njoin general_event.event_locations el on e.id = el.event_id\r\njoin general_event.locations l on el.location_id = l.id\r\njoin general_event.topic_events te on te.event_id = e.id\r\njoin general_event.topics t on t.topic_id = te.topic_id\r\njoin general_event.clients c on c.id = t.client_id\r\njoin general_event.relevance_score_v2 rsv on e.id = rsv.event_id\r\nwhere c.metadata_client = 'satgas-kemendagri'\r\n        and rsv.client_id ='7ecc6f310e940b9afdf2e083456670ba'\r\n        and l.province_code in ('11', '12', '13')\r\n)\r\nselect ri.topic_name, \r\n        count(case when ri.sentiment = 'positive' then ri.sentiment end) as positive,\r\n        count(case when ri.sentiment = 'neutral' then ri.sentiment end) as neutral,\r\n        count(case when ri.sentiment = 'negative' then ri.sentiment end) as negative\r\nfrom ranked_issue ri\r\nwhere rn = 1\r\ngroup by ri.topic_name\r\norder by \r\n        case\r\n                when ri.topic_name = 'Penanganan Bencana Sumatera' then 1\r\n                when ri.topic_name = 'Kemendagri' then 2\r\n                when ri.topic_name = 'Satgas Bencana' then 3\r\n                when ri.topic_name = 'Presiden dalam Konteks Kebencanaan' then 4\r\n        end": [
+	{
+		"topic_name" : "Penanganan Bencana Sumatera",
+		"positive" : 5416,
+		"neutral" : 12906,
+		"negative" : 1224
+	},
+	{
+		"topic_name" : "Kemendagri",
+		"positive" : 881,
+		"neutral" : 550,
+		"negative" : 72
+	},
+	{
+		"topic_name" : "Satgas Bencana",
+		"positive" : 1352,
+		"neutral" : 2326,
+		"negative" : 222
+	},
+	{
+		"topic_name" : "Presiden dalam Konteks Kebencanaan",
+		"positive" : 728,
+		"neutral" : 1616,
+		"negative" : 350
+	}
+]}

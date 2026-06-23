@@ -1,0 +1,19 @@
+{
+"with ranked_issue as (\r\n    select \r\n        e.id,\r\n        e.created_at + INTERVAL '7 hours' AS created_at,\r\n        e.platform,\r\n        e.link, e.what, e.who, e.why, e.where, e.when, e.how,\r\n        e.sentiment_label as sentiment,\r\n        e.content,\r\n        INITCAP(e.main_issue) as main_issue,\r\n        e.scale,\r\n        e.summary,\r\n        l.province_name,\r\n        l.city_name,\r\n        e.alert_level,\r\n        e.alert_level_explanation,\r\n        t.topic_name,\r\n        rsv.relevance_score,\r\n        rsv.relevance_score_reasonings,\r\n--        e.impact_on_regional_government,\r\n--        e.impact_on_public,\r\n        row_number() over(\r\n            partition by e.main_issue \r\n            order by e.created_at desc\r\n        ) as rn\r\nfrom general_event.events e\r\njoin general_event.event_locations el on e.id = el.event_id\r\njoin general_event.locations l on el.location_id = l.id\r\njoin general_event.topic_events te on te.event_id = e.id\r\njoin general_event.topics t on t.topic_id = te.topic_id\r\njoin general_event.clients c on c.id = t.client_id\r\njoin general_event.relevance_score_v2 rsv on e.id = rsv.event_id\r\nwhere c.metadata_client = 'satgas-kemendagri'\r\n\tand rsv.client_id ='7ecc6f310e940b9afdf2e083456670ba'\r\n    and l.province_code in ('11', '12', '13')\r\n)\r\nselect ri.topic_name, count(main_issue) as total_ekspos\r\nfrom ranked_issue ri\r\nwhere rn = 1\r\ngroup by ri.topic_name\r\norder by total_ekspos desc": [
+	{
+		"topic_name" : "Penanganan Bencana Sumatera",
+		"total_ekspos" : 19570
+	},
+	{
+		"topic_name" : "Satgas Bencana",
+		"total_ekspos" : 3914
+	},
+	{
+		"topic_name" : "Presiden dalam Konteks Kebencanaan",
+		"total_ekspos" : 2702
+	},
+	{
+		"topic_name" : "Kemendagri",
+		"total_ekspos" : 1504
+	}
+]}
